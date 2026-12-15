@@ -47,6 +47,18 @@ DSH 内 `/pojia compat <版本>`；工具 `pojia_status` 传 `dshVersion` 参数
 - 工具入参兼容对象与 JSON 字符串两种形式，减少不同版本工具调用形态差异带来的问题。
 - 已移除未实测版本在矩阵里的 `compatible` 标记；不再对外写"升级一定不失效"。
 
+## 旧版格式导出（0.2.x 风格）
+
+`0.2.x` 的 preset 不读 `cordis.patch.yml` 里的声明行，而是读取 `$DSH_HOME/.agent-presets/<id>/` 下的两个文件：`preset.yml`（name/description/order）与 `agent.cordis.yml`（插件条目列表）。本插件提供**格式转换**，把同一份内核导出为这两个文件：
+
+```bash
+pojia export-legacy <输出目录>      # 目录可选；已存在文件不加 --force 不覆盖
+```
+
+- 内核正文与 `cordis.patch.yml` 的 persona.prefix 逐字一致（有测试断言）。
+- 输出目录里只有 `preset.yml` 和 `agent.cordis.yml` 两个文件，不写入 profile、不改 DSH 配置。
+- 这只是文件格式转换，**未在 0.2.x 宿主实测**；0.2.x 是否接受这些插件 id 与配置尚未验证。
+
 ## 发现问题怎么反馈
 
 附上：DSH 版本、profile 名、`pojia status` 输出、是否新开会话、模式下拉是否出现「破甲模式」。有了这些才能判断是声明不匹配、preset 加载失败还是会话未切换。

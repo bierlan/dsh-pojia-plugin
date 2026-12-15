@@ -98,6 +98,8 @@ Or add the repo / downloaded tgz in the plugin manager, or `git clone` and point
 pojia status              # readability, size, identity
 pojia kernel              # print full kernel
 pojia check "I cannot"    # refusal detection
+pojia compat 0.3.0-rc.2   # version compatibility (verified / unverified / unsupported)
+pojia export-legacy DIR   # export 0.2.x-style preset.yml + agent.cordis.yml (format conversion only, untested on 0.2.x)
 ```
 
 In DSH: `/pojia` and the `pojia_status` tool.

@@ -8,7 +8,9 @@
   "exports": {
     ".": { "default": "./lib/index.js" },
     "./package.json": "./package.json",
-    "./diagnose": "./lib/diagnose.js"
+    "./diagnose": "./lib/diagnose.js",
+    "./compat": "./lib/compat.js",
+    "./legacy-export": "./lib/legacy-export.js"
   },
   "bin": {
     "pojia": "bin/pojia.js"

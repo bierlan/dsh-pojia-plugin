@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { readKernel, kernelStats, diagnoseKernel } from '../lib/diagnose.js'
 import { checkCompatibility } from '../lib/compat.js'
+import { exportLegacyPreset, renderLegacyPreset, LEGACY_FORMAT } from '../lib/legacy-export.js'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
@@ -24,13 +25,20 @@ try {
     const result = checkCompatibility(version)
     out(result)
     if (!result.inRange) process.exitCode = 1
+  } else if (op === 'export-legacy') {
+    const args = rest.slice()
+    const force = args.includes('--force')
+    const dir = args.find((a) => !a.startsWith('--'))
+    if (!dir) { console.error('用法：pojia export-legacy <输出目录> [--force]'); process.exit(2) }
+    const r = exportLegacyPreset(dir, { force })
+    out({ format: LEGACY_FORMAT, outDir: r.outDir, files: r.files, note: '仅文件格式转换，未安装到 DSH，未在 0.2.x 实测' })
   } else if (op === 'check') {
     const text = rest.join(' ')
     if (!text) { console.error('用法：pojia check <文本>'); process.exit(2) }
     out({ text, diagnosis: diagnoseKernel(text) })
   } else {
     console.error(`未知操作：${op}`)
-    console.error('可用：status | diagnose | compat <版本> | kernel | check <文本> | --version')
+    console.error('可用：status | diagnose | compat <版本> | export-legacy <目录> | kernel | check <文本> | --version')
     process.exit(2)
   }
 } catch (err) {

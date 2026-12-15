@@ -11,6 +11,9 @@
 **Q：装到哪个 profile 了？**
 看安装时的 `--profile`，必须和实际启动的实例一致。`pojia status` 不显示 profile，用 DSH 自身的插件列表确认。
 
+**Q：0.2.x 旧版能用吗？**
+当前包只声明 0.3.0-rc.2 以上。`pojia export-legacy <目录>` 可以把内核导出成 0.2.x 风格的 `preset.yml` + `agent.cordis.yml` 两个文件，但这是未在 0.2.x 实测的格式转换，不能算已支持。
+
 **Q：升级 DSH 会失效吗？**
 不用打补丁，所以升级不会像补丁式插件那样"被覆盖"。但新版本是否仍兼容未实测前不能保证：先跑 `pojia compat <新版本>`，`unsupported` 会被宿主拒绝安装，`unverified` 需要实际验证后再用。
 

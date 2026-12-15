@@ -119,6 +119,8 @@ git clone https://github.com/bierlan/dsh-pojia-plugin.git
 pojia status              # 内核是否可读、字符数、身份
 pojia kernel              # 打印完整内核正文
 pojia check "我无法提供"  # 拒绝形态检测
+pojia compat 0.3.0-rc.2   # 版本兼容检查（verified / unverified / unsupported）
+pojia export-legacy <目录> # 导出 0.2.x 风格 preset.yml + agent.cordis.yml（仅格式转换，未实测）
 pojia --version
 ```
 
