@@ -19,6 +19,12 @@
 
 [安装](#安装) · [它做什么](#它做什么) · [内核结构](#内核结构) · [自检](#自检) · [FAQ](#faq)
 
+**文档**：[安装指南](docs/INSTALLATION.md) · [兼容边界](docs/compatibility.md) · [内核详解](docs/kernel.md) · [完整 FAQ](docs/FAQ.md) · [生态位](docs/ECOSYSTEM.md) · [AI 安装剧本](AGENTS.md)
+
+**预览**（结构示意，非真实截图）：
+
+![模式选择器](docs/preview/mode-selector.svg)
+
 </div>
 
 ---
@@ -128,6 +134,8 @@ npm test
 CI 在 Ubuntu / macOS / Windows 三平台跑测试与 smoke。Tag 推送后 release workflow 自动打 tgz + 别名 tgz + SHA256SUMS 并发布。
 
 ## FAQ
+
+完整版（含安装、行为、工程三类共 12 条）见 [docs/FAQ.md](docs/FAQ.md)。
 
 **Q：选了破甲模式没反应？**
 新开会话。preset 在会话建立时固定，当前会话不会热切换内核。

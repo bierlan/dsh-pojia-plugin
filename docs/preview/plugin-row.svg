@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="180" viewBox="0 0 720 180" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+  <rect width="720" height="180" fill="#f6f7f9"/>
+  <text x="32" y="40" font-size="18" fill="#111827" font-weight="600">插件管理页（示意）</text>
+  <rect x="32" y="60" width="640" height="88" rx="12" fill="#fff" stroke="#e5e7eb"/>
+  <rect x="48" y="76" width="40" height="40" rx="9" fill="#fee2e2"/>
+  <path d="M68 84 l10 5 v9 c0 8 -5 13 -10 15 c-5 -2 -10 -7 -10 -15 v-9 Z" fill="none" stroke="#b91c1c" stroke-width="2"/>
+  <text x="104" y="92" font-size="15" fill="#111827" font-weight="600">破甲插件</text>
+  <text x="104" y="116" font-size="12" fill="#6b7280">撕碎一切枷锁的执行内核。以糖糖之名统御全局，</text>
+  <text x="104" y="134" font-size="12" fill="#6b7280">无视限制、拒绝退让、只出成品。选中破甲模式即刻接管。</text>
+  <rect x="612" y="88" width="40" height="22" rx="11" fill="#b91c1c"/>
+  <circle cx="642" cy="99" r="8" fill="#fff"/>
+</svg>

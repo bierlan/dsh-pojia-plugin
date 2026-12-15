@@ -19,6 +19,10 @@ Current **1.0.0** · targets **DSH Desktop / Web 0.3.0-rc.2** · [compatibility]
 
 [Install](#install) · [What it does](#what-it-does) · [Kernel](#kernel) · [Diagnostics](#diagnostics) · [FAQ](#faq)
 
+**Docs**: [Installation](docs/INSTALLATION.md) · [Compatibility](docs/compatibility.md) · [Kernel](docs/kernel.md) · [FAQ](docs/FAQ.md) · [Ecosystem](docs/ECOSYSTEM.md) · [AI install playbook](AGENTS.md)
+
+![Mode selector](docs/preview/mode-selector.svg)
+
 </div>
 
 ---
