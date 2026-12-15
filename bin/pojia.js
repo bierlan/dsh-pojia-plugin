@@ -2,6 +2,7 @@
 import { readKernel, kernelStats, diagnoseKernel } from '../lib/diagnose.js'
 import { checkCompatibility } from '../lib/compat.js'
 import { exportLegacyPreset, renderLegacyPreset, LEGACY_FORMAT } from '../lib/legacy-export.js'
+import { exportAgentRules, AGENTS_TARGETS, targetLocations } from '../lib/agents-export.js'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
@@ -25,6 +26,14 @@ try {
     const result = checkCompatibility(version)
     out(result)
     if (!result.inRange) process.exitCode = 1
+  } else if (op === 'export-agents') {
+    const flags = rest.filter((a) => a.startsWith('--'))
+    const positional = rest.filter((a) => !a.startsWith('--'))
+    const dir = positional[0]
+    if (!dir) { console.error('用法：pojia export-agents <输出目录> [codex,zcode,claude,doubao] [--force]'); process.exit(2) }
+    const targets = positional[1] ? positional[1].split(',').map((s) => s.trim()).filter(Boolean) : AGENTS_TARGETS
+    const r = exportAgentRules(dir, { targets, force: flags.includes('--force') })
+    out({ ...r, note: '仅导出普通工作规则文件到指定目录，未修改任何工具的现有配置；是否使用由你决定', whereToPlace: targetLocations() })
   } else if (op === 'export-legacy') {
     const args = rest.slice()
     const force = args.includes('--force')
@@ -38,7 +47,7 @@ try {
     out({ text, diagnosis: diagnoseKernel(text) })
   } else {
     console.error(`未知操作：${op}`)
-    console.error('可用：status | diagnose | compat <版本> | export-legacy <目录> | kernel | check <文本> | --version')
+    console.error('可用：status | diagnose | compat <版本> | export-agents <目录> | export-legacy <目录> | kernel | check <文本> | --version')
     process.exit(2)
   }
 } catch (err) {

@@ -15,7 +15,7 @@ check(read('README.zh-CN.md').length > 200, 'README.zh-CN.md 非空')
 check(read('LICENSE').length > 100, 'LICENSE 存在')
 check(read('NOTICE.md').length > 50, 'NOTICE.md 存在')
 check(read('AGENTS.md').length > 200, 'AGENTS.md 存在')
-for (const f of ['INSTALLATION.md','compatibility.md','FAQ.md','kernel.md','ECOSYSTEM.md']) {
+for (const f of ['INSTALLATION.md','compatibility.md','FAQ.md','kernel.md','ECOSYSTEM.md','ADAPTERS.md']) {
   check(read('docs/' + f).length > 200, 'docs/' + f + ' 存在')
 }
 const shots = JSON.parse(read('screenshots.json'))

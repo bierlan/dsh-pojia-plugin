@@ -19,7 +19,7 @@ Current **1.0.0** · targets **DSH Desktop / Web 0.3.0-rc.2** · [compatibility]
 
 [Install](#install) · [What it does](#what-it-does) · [Kernel](#kernel) · [Diagnostics](#diagnostics) · [FAQ](#faq)
 
-**Docs**: [Installation](docs/INSTALLATION.md) · [Compatibility](docs/compatibility.md) · [Kernel](docs/kernel.md) · [FAQ](docs/FAQ.md) · [Ecosystem](docs/ECOSYSTEM.md) · [AI install playbook](AGENTS.md)
+**Docs**: [Installation](docs/INSTALLATION.md) · [Compatibility](docs/compatibility.md) · [Other tools](docs/ADAPTERS.md) · [Kernel](docs/kernel.md) · [FAQ](docs/FAQ.md) · [Ecosystem](docs/ECOSYSTEM.md) · [AI install playbook](AGENTS.md)
 
 ![Mode selector](docs/preview/mode-selector.svg)
 
@@ -100,6 +100,7 @@ pojia kernel              # print full kernel
 pojia check "I cannot"    # refusal detection
 pojia compat 0.3.0-rc.2   # version compatibility (verified / unverified / unsupported)
 pojia export-legacy DIR   # export 0.2.x-style preset.yml + agent.cordis.yml (format conversion only, untested on 0.2.x)
+pojia export-agents DIR   # export ordinary rules for Codex / ZCode / Claude / Doubao (does not touch live config)
 ```
 
 In DSH: `/pojia` and the `pojia_status` tool.

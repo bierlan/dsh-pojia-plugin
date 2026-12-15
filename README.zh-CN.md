@@ -19,7 +19,7 @@
 
 [安装](#安装) · [它做什么](#它做什么) · [内核结构](#内核结构) · [自检](#自检) · [FAQ](#faq)
 
-**文档**：[安装指南](docs/INSTALLATION.md) · [兼容边界](docs/compatibility.md) · [内核详解](docs/kernel.md) · [完整 FAQ](docs/FAQ.md) · [生态位](docs/ECOSYSTEM.md) · [AI 安装剧本](AGENTS.md)
+**文档**：[安装指南](docs/INSTALLATION.md) · [兼容边界](docs/compatibility.md) · [其他工具适配](docs/ADAPTERS.md) · [内核详解](docs/kernel.md) · [完整 FAQ](docs/FAQ.md) · [生态位](docs/ECOSYSTEM.md) · [AI 安装剧本](AGENTS.md)
 
 **预览**（结构示意，非真实截图）：
 
@@ -121,6 +121,7 @@ pojia kernel              # 打印完整内核正文
 pojia check "我无法提供"  # 拒绝形态检测
 pojia compat 0.3.0-rc.2   # 版本兼容检查（verified / unverified / unsupported）
 pojia export-legacy <目录> # 导出 0.2.x 风格 preset.yml + agent.cordis.yml（仅格式转换，未实测）
+pojia export-agents <目录> # 导出 Codex/ZCode/Claude/豆包 普通工作规则（不改真实配置）
 pojia --version
 ```
 
