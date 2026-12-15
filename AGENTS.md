@@ -51,6 +51,7 @@ pojia status
 | 下载失败 | 改用本地 tgz + `--archive` / `--sha256` |
 | 装了没反应 | 核对三件事：重启、新会话、选模式 |
 | 与 dsh-purge 冲突 | 提示不要叠加两套注入通道 |
+| 版本在范围内但未实测 | 跑 `pojia compat <版本>`，`unverified` 不要谎称兼容，先实测 |
 
 ## 边界
 

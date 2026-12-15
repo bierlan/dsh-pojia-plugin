@@ -56,9 +56,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$Installer" -DryRun
 
 ```bash
 pojia status
+pojia compat <你的DSH版本>
 ```
 
-或在 DSH 里 `/pojia status`。确认内核可读、字符数 > 1000、身份为糖糖。
+或在 DSH 里 `/pojia status`、`/pojia compat <版本>`、`/pojia check "<回答>"`。确认内核可读、字符数 > 1000；`compat` 只有显示已验证的版本才代表实测过，`unverified` 需要先测试再用。
 
 ## 生效
 

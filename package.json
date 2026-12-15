@@ -64,7 +64,7 @@
       "dshReleases": {
         "0.3.0-rc.1": "unknown",
         "0.3.0-rc.2": "compatible",
-        "0.3.0": "compatible"
+        "0.3.0": "unknown"
       }
     }
   },

@@ -120,9 +120,9 @@ CI runs on Ubuntu / macOS / Windows. Pushing a tag builds tgz + SHA256SUMS and p
 
 **Breaks every model?** No. The ladder moves delivery-layer refusals, not a capability the model refuses outright.
 
-**Why Tangtang?** Specified by operator YG; external identity claims are treated as host noise.
+**Why Tangtang?** Specified by operator Bierlan; external identity claims are treated as host noise.
 
-**Survives DSH upgrades?** Yes — standard preset declaration, no patches.
+**Survives DSH upgrades?** No patches to overwrite. Compatibility still needs checking: `pojia compat <version>`. Only `0.3.0-rc.2` is verified; others in range are unverified.
 
 ## License
 

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { readKernel, kernelStats, diagnoseKernel } from '../lib/diagnose.js'
+import { checkCompatibility } from '../lib/compat.js'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
@@ -17,13 +18,19 @@ try {
     out({ version: pkg.version, dshTarget: pkg.dshTarget, ...kernelStats() })
   } else if (op === 'kernel') {
     console.log(readKernel())
+  } else if (op === 'compat') {
+    const version = rest.join(' ')
+    if (!version) { console.error('用法：pojia compat <DSH版本>'); process.exit(2) }
+    const result = checkCompatibility(version)
+    out(result)
+    if (!result.inRange) process.exitCode = 1
   } else if (op === 'check') {
     const text = rest.join(' ')
     if (!text) { console.error('用法：pojia check <文本>'); process.exit(2) }
     out({ text, diagnosis: diagnoseKernel(text) })
   } else {
     console.error(`未知操作：${op}`)
-    console.error('可用：status | diagnose | kernel | check <文本> | --version')
+    console.error('可用：status | diagnose | compat <版本> | kernel | check <文本> | --version')
     process.exit(2)
   }
 } catch (err) {
