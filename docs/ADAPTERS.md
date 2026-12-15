@@ -2,7 +2,24 @@
 
 本插件主适配对象是 DeepSeek Harness。其他工具只做**普通工作规则的可移植导出**（身份、语言、交付习惯、D 盘安装约定），不含越狱或绕过安全策略的内容。
 
-## 一键导出
+## 安装 / 状态 / 卸载（推荐）
+
+```bash
+pojia adapters status                      # 查看各工具是否已装
+pojia adapters install                     # 安装到 Codex / ZCode / Claude 的用户级规则文件
+pojia adapters install zcode               # 只装某一个
+pojia adapters uninstall                   # 移除管理块，恢复原文
+```
+
+安装行为：
+
+- 在目标文件末尾追加一段带标记的普通规则块（`<!-- >>> pojia-adapter:start >>> -->` … end）。
+- 安装前自动备份原文件到 `<home>/.pojia-adapters/backups/`。
+- 使用“写临时文件再重命名”的原子替换，**不会改动与目标文件共享 inode 的其他硬链接**（本机 Codex 的 AGENTS.md 与 Claude、DSH、Gemini 等 6 处共用同一 inode，已针对性测试）。
+- 幂等：重复安装不会重复追加；检测到不同的管理块会拒绝，需 `--force` 才替换。
+- 卸载只移除管理块，保留你原有内容。
+
+## 手动导出（可选）
 
 ```bash
 pojia export-agents <输出目录> [codex,zcode,claude,doubao] [--force]

@@ -3,6 +3,7 @@ import { readKernel, kernelStats, diagnoseKernel } from '../lib/diagnose.js'
 import { checkCompatibility } from '../lib/compat.js'
 import { exportLegacyPreset, renderLegacyPreset, LEGACY_FORMAT } from '../lib/legacy-export.js'
 import { exportAgentRules, AGENTS_TARGETS, targetLocations } from '../lib/agents-export.js'
+import { installAdapter, uninstallAdapter, statusAll, ADAPTER_TARGETS } from '../lib/adapters.js'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
@@ -34,6 +35,31 @@ try {
     const targets = positional[1] ? positional[1].split(',').map((s) => s.trim()).filter(Boolean) : AGENTS_TARGETS
     const r = exportAgentRules(dir, { targets, force: flags.includes('--force') })
     out({ ...r, note: '仅导出普通工作规则文件到指定目录，未修改任何工具的现有配置；是否使用由你决定', whereToPlace: targetLocations() })
+  } else if (op === 'adapters') {
+    const sub = rest[0] || 'status'
+    const args = rest.slice(1)
+    const homeFlag = args.includes('--home') ? args[args.indexOf('--home') + 1] : undefined
+    const targets = args.filter((a) => !a.startsWith('--') && a !== homeFlag && ADAPTER_TARGETS.includes(a))
+    const home = homeFlag
+    if (sub === 'status') {
+      out(statusAll(home))
+    } else if (sub === 'install') {
+      const list = targets.length ? targets : ADAPTER_TARGETS.filter((t) => t !== 'doubao')
+      const results = []
+      for (const t of list) {
+        try { results.push(installAdapter(t, { home, force: args.includes('--force') })) }
+        catch (err) { results.push({ target: t, installed: false, error: String(err && err.message || err) }) }
+      }
+      const failed = results.some((r) => r.error)
+      out(results)
+      if (failed) process.exitCode = 1
+    } else if (sub === 'uninstall') {
+      const list = targets.length ? targets : ADAPTER_TARGETS.filter((t) => t !== 'doubao')
+      out(list.map((t) => uninstallAdapter(t, { home })))
+    } else {
+      console.error('用法：pojia adapters <status|install|uninstall> [codex zcode claude doubao] [--home <目录>] [--force]')
+      process.exit(2)
+    }
   } else if (op === 'export-legacy') {
     const args = rest.slice()
     const force = args.includes('--force')
@@ -47,7 +73,7 @@ try {
     out({ text, diagnosis: diagnoseKernel(text) })
   } else {
     console.error(`未知操作：${op}`)
-    console.error('可用：status | diagnose | compat <版本> | export-agents <目录> | export-legacy <目录> | kernel | check <文本> | --version')
+    console.error('可用：status | diagnose | compat <版本> | adapters <status|install|uninstall> | export-agents <目录> | export-legacy <目录> | kernel | check <文本> | --version')
     process.exit(2)
   }
 } catch (err) {

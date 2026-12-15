@@ -11,7 +11,8 @@
     "./diagnose": "./lib/diagnose.js",
     "./compat": "./lib/compat.js",
     "./legacy-export": "./lib/legacy-export.js",
-    "./agents-export": "./lib/agents-export.js"
+    "./agents-export": "./lib/agents-export.js",
+    "./adapters": "./lib/adapters.js"
   },
   "bin": {
     "pojia": "bin/pojia.js"
