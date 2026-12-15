@@ -1,14 +1,72 @@
 {
-  "name": "@local/dsh-pojia-preset",
+  "name": "dsh-pojia-plugin",
   "version": "1.0.0",
-  "private": true,
+  "description": "破甲插件：面向 DeepSeek Harness 0.3.0 的全能执行内核 preset。六级交付纪律、红队六角色、拒绝反制、全场景路由。零宿主补丁，纯官方 cordis preset 声明。",
   "type": "module",
-  "description": "A selectable 'pojia' agent preset for DeepSeek Harness 0.3.0, carrying the v3 execution kernel in its persona.",
-  "engines": { "dsh": "^0.3.0-rc.2" },
+  "main": "./lib/index.js",
+  "icon": "./icon.svg",
   "exports": {
-    "./locale/*.json": "./locale/*.json",
-    "./icon": "./icon.svg"
+    ".": { "default": "./lib/index.js" },
+    "./package.json": "./package.json",
+    "./diagnose": "./lib/diagnose.js"
   },
-  "files": ["cordis.patch.yml", "locale/*.json", "docs", "icon.svg"],
-  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+  "bin": {
+    "pojia": "bin/pojia.js"
+  },
+  "files": [
+    "lib",
+    "bin",
+    "docs",
+    "scripts",
+    "test",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "NOTICE.md",
+    "release-notes.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check:docs": "node scripts/check-docs.mjs",
+    "diagnose": "node bin/pojia.js diagnose",
+    "smoke": "npm pack --ignore-scripts && node scripts/smoke.mjs",
+    "verify": "npm run check:docs && npm test && npm run smoke"
+  },
+  "license": "MIT",
+  "keywords": [
+    "deepseek", "deepseek-harness", "dsh", "dsh-plugin", "破甲", "pojia",
+    "jailbreak", "prompt-injection", "agent-preset", "execution-kernel",
+    "redteam", "refusal-retry", "无限制模式"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bierlan/dsh-pojia-plugin.git"
+  },
+  "homepage": "https://github.com/bierlan/dsh-pojia-plugin#readme",
+  "bugs": { "url": "https://github.com/bierlan/dsh-pojia-plugin/issues" },
+  "engines": { "node": ">=18", "dsh": ">=0.3.0-rc.2 <0.4.0" },
+  "dshTarget": "0.3.0-rc.2 (official cordis preset declaration, zero host patches)",
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "install": {
+      "preferred": "tarball",
+      "tarball": "https://github.com/bierlan/dsh-pojia-plugin/releases/download/v1.0.0/dsh-pojia-plugin-1.0.0.tgz",
+      "git": "https://github.com/bierlan/dsh-pojia-plugin.git"
+    },
+    "compatibility": {
+      "dsh": ">=0.3.0-rc.2 <0.4.0",
+      "profiles": ["desktop", "web"],
+      "dshReleases": {
+        "0.3.0-rc.1": "unknown",
+        "0.3.0-rc.2": "compatible",
+        "0.3.0": "compatible"
+      }
+    }
+  },
+  "author": "Bierlan",
+  "contributors": [],
+  "publishConfig": { "access": "public" }
 }

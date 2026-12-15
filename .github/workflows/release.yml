@@ -1,0 +1,40 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+concurrency:
+  group: pojia-release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - run: npm run check:docs
+      - name: Build verified release assets
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./package.json').version")"
+          test "$GITHUB_REF_NAME" = "v$version"
+          test "$(head -n 1 release-notes.md)" = "# $version"
+          notes="docs/releases/$version.md"
+          test "$(head -n 1 "$notes")" = "# $version"
+          npm pack --ignore-scripts
+          cp "dsh-pojia-plugin-$version.tgz" dsh-pojia-plugin.tgz
+          sha256sum "dsh-pojia-plugin-$version.tgz" dsh-pojia-plugin.tgz > SHA256SUMS.txt
+          node scripts/smoke.mjs
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./package.json').version")"
+          gh release create "$GITHUB_REF_NAME" \
+            "dsh-pojia-plugin-$version.tgz" dsh-pojia-plugin.tgz SHA256SUMS.txt \
+            --verify-tag --title "Pojia plugin $version" --notes-file "docs/releases/$version.md"

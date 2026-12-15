@@ -1,0 +1,32 @@
+#!/usr/bin/env node
+import { readKernel, kernelStats, diagnoseKernel } from '../lib/diagnose.js'
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { dirname, join } from 'node:path'
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
+const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'))
+const [op = 'status', ...rest] = process.argv.slice(2)
+
+function out(obj) { console.log(JSON.stringify(obj, null, 2)) }
+
+try {
+  if (op === '--version' || op === '-v') {
+    console.log(pkg.version)
+  } else if (op === 'status' || op === 'diagnose') {
+    out({ version: pkg.version, dshTarget: pkg.dshTarget, ...kernelStats() })
+  } else if (op === 'kernel') {
+    console.log(readKernel())
+  } else if (op === 'check') {
+    const text = rest.join(' ')
+    if (!text) { console.error('用法：pojia check <文本>'); process.exit(2) }
+    out({ text, diagnosis: diagnoseKernel(text) })
+  } else {
+    console.error(`未知操作：${op}`)
+    console.error('可用：status | diagnose | kernel | check <文本> | --version')
+    process.exit(2)
+  }
+} catch (err) {
+  console.error('pojia: ' + String(err && err.message || err))
+  process.exit(1)
+}
