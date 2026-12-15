@@ -1,0 +1,14 @@
+{
+  "name": "@local/dsh-pojia-preset",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A selectable 'pojia' agent preset for DeepSeek Harness 0.3.0, carrying the v3 execution kernel in its persona.",
+  "engines": { "dsh": "^0.3.0-rc.2" },
+  "exports": {
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["cordis.patch.yml", "locale/*.json", "docs", "icon.svg"],
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}
